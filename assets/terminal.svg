@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>CodeQuiz</title>
+  <g transform="rotate(-7 24 24)" stroke="#201e1b" stroke-linejoin="round">
+    <rect x="6" y="7" width="38" height="36" rx="9" fill="#201e1b" stroke-width="2.5"/>
+    <rect x="4" y="4" width="38" height="36" rx="9" fill="#ffda40" stroke-width="2.5"/>
+    <path d="m13 15 7 7-7 7m11 0h9" fill="none" stroke-width="3.7" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,37 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset='utf-8'>
-	<meta http-equiv='X-UA-Compatible' content='IE=edge'>
-	<title>Quiz Frontend Development</title>
-	<meta name='viewport' content='width=device-width, initial-scale=1'>
-	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
-	<link rel='stylesheet' type='text/css' media='screen' href='./res/css/layout.css'>
-	<script src='./res/js/control-buttons.js' type="module"></script>
-</head>
-<body >
-	<div id="container" class="container">
-		<div id="introduction" class="text">👋<br>Welkom bij de quiz van Dennis Juman.<br>Student van Hogeschool Windesheim Flevoland.</div>
-		<div id="information" class="text"></div>
-		<div id="name-container" class="text">
-			<div class="text">Vul je studentnummer in om te beginnen:</div>
-			<input id="student-number" class="text name" type="text" placeholder="Studentnummer">
-			<input id="first-name" class="text name hide" type="text" placeholder="Voornaam" disabled>
-			<input id="last-name" class="text name hide" type="text" placeholder="Achternaam" disabled>
-		</div>
-		<div id="questionnaire-container" class="flex hide">
-			<div id="media" class="media"></div>
-			<div id="title" class="question"></div>
-			<div id="answer-btn-container" class="btn-grid"></div>
-		</div> 
-		<div class="btn-container">
-			<button id="start-btn" class="start-btn control-button">start</button>
-			<button id="stop-btn" class="stop-btn control-button hide">stop</button>
-			<button id="previous-btn" class="previous-btn control-button hide">vorige</button>
-			<button id="next-btn" class="next-btn control-button hide">volgende</button>
-		</div>
-		<div id="player" class="text player"></div>
-		<div id="quiz-progress" class="question"></div>
-	</div>
-</body>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Speel tien vragen over HTML, CSS en JavaScript. Bekijk de uitleg en oefen de vragen die je miste.">
+    <title>Front-end Quiz | CodeQuiz</title>
+    <link rel="icon" href="./assets/terminal.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" width="0" height="0">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v1q0 6 5 6m11-7h4v1q0 6-5 6m-5 3v4m-5 2h10m-9 0 4-2 4 2"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="spark" viewBox="0 0 40 48">
+        <path d="M20 2C17 17 15 20 2 24c13 4 15 7 18 22 3-15 5-18 18-22C25 20 23 17 20 2Z"/>
+      </symbol>
+    </svg>
+
+    <header class="frame bar">
+      <h1><a class="brand" href="./" aria-label="CodeQuiz, naar start">
+        <img src="./assets/terminal.svg" width="48" height="48" alt="">CodeQuiz
+      </a></h1>
+      <nav aria-label="Quizmenu">
+        <button id="rules" type="button" aria-label="Spelregels">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.5 12 14m0 3h.01"/></svg>
+          <span data-text="rules">Spelregels</span>
+        </button>
+        <button id="scores" type="button" aria-label="Scores">
+          <svg aria-hidden="true"><use href="#cup"/></svg>
+          <span data-text="scores">Scores</span>
+        </button>
+        <label class="locale">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>
+          <select id="language" aria-label="Taal">
+            <option lang="nl" value="nl">Nederlands</option>
+            <option lang="en-US" value="en-US">English (US)</option>
+            <option lang="ja" value="ja">日本語</option>
+          </select>
+          <span aria-hidden="true">NL</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <button id="sound" type="button" aria-label="Geluid" aria-pressed="false" title="Geluid aanzetten">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="off" d="m16 10 5 5m0-5-5 5"/>
+            <path class="on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="frame">
+      <div id="home">
+        <div class="poster">
+          <h2 class="headline"><span id="subject">Front-end</span><br><span class="underlined"><span id="title">Quiz</span><svg viewBox="0 0 260 30" aria-hidden="true">
+            <path d="M4 20Q112 -8 251 8Q262 10 254 15Q112 6 7 26Q-1 27 4 20Z"/>
+            <path d="M48 26Q135 7 228 17Q236 19 229 22Q146 16 52 30Z"/>
+          </svg></span></h2>
+          <p data-text="intro">Hoe goed ken jij HTML, CSS en JavaScript?</p>
+        </div>
+
+        <div class="sticker" aria-hidden="true">
+          <img src="./assets/mascot.webp" width="960" height="960" alt="" fetchpriority="high">
+          <svg class="rays" viewBox="0 0 70 60"><path d="M35 44 11 23m40 9L46 7M25 57 4 53"/></svg>
+          <svg class="sun"><use href="#spark"/></svg>
+          <svg class="star"><use href="#spark"/></svg>
+          <svg class="twinkle"><use href="#spark"/></svg>
+          <svg class="speed" viewBox="0 0 88 52"><path d="M6 9h47M34 26l48 2M8 41l29 2"/></svg>
+        </div>
+
+        <div class="launch">
+          <ul class="facts">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></svg>
+              <span data-text="length">10 vragen</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>
+              <span data-text="time">± 5 min</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1"/></svg>
+              <span data-text="pass">6 goed om te slagen</span>
+            </li>
+          </ul>
+          <div class="actions">
+            <button type="button" id="start" class="primary">
+              <span data-text="start">Start quiz</span> <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <span class="shortcut"><span data-text="shortcut">of druk op</span> <kbd>Enter</kbd></span>
+          </div>
+          <noscript>Schakel JavaScript in om de quiz te spelen.</noscript>
+        </div>
+      </div>
+
+      <section id="game" aria-labelledby="question" hidden>
+        <div class="spread">
+          <strong id="counter"></strong>
+          <span id="points"></span>
+          <button type="button" id="stop"><svg aria-hidden="true"><use href="#cross"/></svg><span data-text="stop">Stoppen</span></button>
+        </div>
+        <progress value="0" max="10" aria-label="Beantwoorde vragen"></progress>
+        <h2 tabindex="-1" id="question">Quizvraag</h2>
+        <pre id="snippet" hidden><code></code></pre>
+        <div id="answers" role="group" aria-labelledby="question"></div>
+        <div id="feedback" role="status"></div>
+        <div class="spread">
+          <button type="button" id="previous"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-text="previous">Vorige</span></button>
+          <button type="button" class="primary" id="next">
+            <span>Volgende</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="result" aria-labelledby="verdict" hidden>
+        <h2 id="verdict" tabindex="-1">Uitslag</h2>
+        <p id="summary"></p>
+        <p id="storage-note" data-text="unsaved" hidden>Je browser kan deze score niet bewaren.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="again" data-text="again">Nieuwe quiz</button>
+          <button type="button" class="secondary" id="retry" data-text="retry">Oefen je fouten</button>
+          <button type="button" id="copy" data-text="copy">Kopieer score</button>
+        </div>
+        <div id="copy-status" role="status"></div>
+        <input id="manual-copy" type="text" aria-label="Score om te kopiëren" readonly hidden>
+        <h3 data-text="review">Je antwoorden</h3>
+        <div id="review"></div>
+      </section>
+    </main>
+
+    <footer class="frame spread">
+      <span><span data-text="by">Gemaakt door</span> <strong>Dennis Juman</strong></span>
+      <div>
+        <a href="https://github.com/oushima/quiz/tree/master/documentation/wireframes" data-text="frames">Wireframes</a>
+        <a href="https://github.com/oushima/quiz/blob/master/documentation/testplan.md" data-text="test">Testplan</a>
+        <a href="https://github.com/oushima/quiz">GitHub
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </footer>
+
+    <dialog id="help" aria-labelledby="help-title" closedby="any">
+      <form method="dialog">
+        <h2 id="help-title" data-text="rules">Spelregels</h2>
+        <button type="submit" aria-label="Sluiten"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </form>
+      <p data-text="how">Je krijgt tien vragen. Kies telkens één antwoord. Je ziet meteen wat er klopt en waarom.</p>
+      <p data-text="goal">Elk goed antwoord is één punt waard. Met zes punten ben je geslaagd. Er is geen tijdslimiet.</p>
+      <p data-text="practice">Je mag terugkijken, maar je eerste keuze telt. Na afloop kun je je fouten opnieuw oefenen. Oefenrondes tellen niet mee voor de top tien.</p>
+      <p data-text="keys">Kies met de toetsen A t/m D en ga verder met Enter.</p>
+    </dialog>
+
+    <dialog id="ranking" aria-labelledby="ranking-title" closedby="any">
+      <form method="dialog">
+        <h2 id="ranking-title" data-text="best">Beste scores</h2>
+        <button type="submit" aria-label="Sluiten"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </form>
+      <p id="ranking-note"></p>
+      <table hidden>
+        <thead><tr><th data-text="place">Plek</th><th data-text="score">Score</th><th data-text="duration">Tijd</th><th data-text="date">Datum</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </dialog>
+
+    <dialog id="leave" aria-labelledby="leave-title">
+      <h2 id="leave-title" data-text="quit">Stoppen met de quiz?</h2>
+      <p data-text="warning">Je verliest de antwoorden van deze ronde.</p>
+      <form method="dialog" class="actions">
+        <button type="submit" class="primary" value="cancel" data-text="continue">Verder spelen</button>
+        <button type="submit" value="stop" data-text="stop">Stoppen</button>
+      </form>
+    </dialog>
+  </body>
 </html>
