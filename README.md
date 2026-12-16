@@ -2,7 +2,7 @@
 
 # CodeQuiz
 
-**[Play the quiz](https://oushima.github.io/quiz/)** &nbsp; / &nbsp; Nederlands · English (US) · 日本語
+**[Play the quiz](https://oushima.github.io/html-css-javascript-quiz/)** &nbsp; / &nbsp; Nederlands · English (US) · 日本語
 
 I built the first version at Windesheim to learn how a web page responds to a click. Years later, the school’s student lookup stopped working. Now the first click takes you straight to a question.
 
