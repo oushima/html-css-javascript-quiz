@@ -4,7 +4,7 @@ import { preview } from 'vite'
 
 const output = 'documentation/wireframes'
 const devices = [['desktop', 1440, 900], ['tablet', 768, 1024], ['phone', 390, 844]]
-const stages = ['Start', 'Rules', 'Question', 'Feedback', 'Review', 'Scores']
+const stages = ['Start', 'Language', 'Rules', 'Question', 'Feedback', 'Quit', 'Review', 'Scores']
 
 // Read the actual layout. Keep type, code and illustration abstract so edits to
 // the copy or the question order don't turn into hand-edits on three boards.
@@ -20,7 +20,7 @@ function measure() {
   }
 
   add('.brand', 'CodeQuiz', 'heading')
-  add('nav button, .locale', (_, i) => ['?', 'Top', 'Auto', '♫'][i])
+  add('nav > button, #language', (_, i) => ['?', 'Top', 'Auto', '♫'][i])
   add('.headline', 'Front-end Quiz', 'heading')
   add('.poster p, .facts, .shortcut, footer', '', 'lines')
   add('.sticker', 'Mascot', 'image')
@@ -39,10 +39,17 @@ function measure() {
   add('#retry, #copy', node => node.innerText)
   add('#result h3', 'Review', 'heading')
   add('summary', (_, i) => 'Question ' + (i + 1))
+  add('details[open] pre', 'Code example', 'code')
+  add('details[open] p', '', 'lines')
+  add('#languages:not([inert])', '', 'box')
+  add('#languages:not([inert]) [aria-checked="true"]', node => node.innerText, 'action')
+  add('#languages:not([inert]) [aria-checked="false"]', node => node.innerText, 'text')
   if (document.querySelector('dialog[open]')) {
     add('dialog[open]', '', 'modal')
     add('dialog[open] h2', node => node.innerText, 'heading')
-    add('dialog[open] button', '×')
+    add('dialog[open] button[aria-label]', '×')
+    add('#leave[open] [value="cancel"]', node => node.innerText, 'action')
+    add('#leave[open] [value="stop"]', node => node.innerText)
     add('dialog[open] p', '', 'lines')
     add('dialog[open] tr', (_, i) => i ? 'Score entry' : 'Rank / Score / Time / Date')
   }
@@ -88,6 +95,9 @@ async function draw(browser, url, device, width, height) {
   }
 
   await capture()
+  await page.click('#language')
+  await capture()
+  await page.keyboard.press('Escape')
   await page.click('#rules')
   await capture()
   await page.keyboard.press('Escape')
@@ -95,15 +105,21 @@ async function draw(browser, url, device, width, height) {
   await capture()
   for (let i = 0; i < 10; i++) {
     await page.keyboard.press('a')
-    if (i === 0) await capture()
+    if (i === 0) {
+      await capture()
+      await page.click('#stop')
+      await capture()
+      await page.click('#leave [value="cancel"]')
+    }
     await page.click('#next')
   }
+  await page.locator('summary').first().click()
   await capture()
   await page.click('#scores')
   await capture()
   await page.close()
 
-  const columns = device === 'phone' ? 3 : 2
+  const columns = 2
   const gap = 48
   const boardWidth = (width + gap) * columns + gap
   const boardHeight = 120 + (height + 100) * (shots.length / columns)
@@ -120,7 +136,7 @@ async function draw(browser, url, device, width, height) {
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${boardWidth}" height="${boardHeight}" viewBox="0 0 ${boardWidth} ${boardHeight}" font-family="Arial, sans-serif" text-anchor="middle" fill="#27323b">
 <title>CodeQuiz / ${device} wireframes</title>
-<desc>Start, rules, question, feedback, review and scores. Each panel shows the first viewport.</desc>
+<desc>Start, language, rules, question, feedback, quit, review and scores. Each panel shows the first viewport.</desc>
 <defs><clipPath id="screen"><rect width="${width}" height="${height}" rx="12"/></clipPath></defs>
 <rect width="100%" height="100%" fill="#eef0f1"/>
 <g text-anchor="start" font-size="38" font-weight="700"><text x="48" y="68">CodeQuiz   /   ${device}   /   ${width} × ${height}</text></g>

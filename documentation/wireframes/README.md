@@ -1,6 +1,6 @@
 # CodeQuiz wireframes
 
-Each board follows one round through the start, rules, question, feedback, review and local scores. The last two views show the first screenful of a scrollable page.
+Each board shows the start, language menu, rules, question, feedback, quit dialog, expanded answer review and local scores. The last two views show the first screenful of a scrollable page.
 
 | Board | Viewport | Layout |
 | --- | --- | --- |

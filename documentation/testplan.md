@@ -21,7 +21,8 @@ Browser tests fail on console warnings, errors, bad HTTP responses, uncaught exc
 5. **Quit.** Choose Quit and cancel. The question stays put. Confirming instead returns to the start without saving a score.
 6. **Finish.** Five points should fall short and six should pass. The timer stops on the last answer. Expand the review and check the original snippet. Retry mistakes and confirm that practice leaves the ranking unchanged.
 7. **Copy.** Check that the copied result contains only the verdict, score and time. On plain HTTP or when clipboard access is denied, copy the selected text manually.
-8. **Accessibility.** Try Tab, Shift+Tab, Enter, Escape and A through D. Check visible focus, the native language picker and dialog focus return. Repeat with reduced motion and at 200% zoom.
+8. **Accessibility.** Try Tab, Shift+Tab, Enter, Escape and A through D. Check visible focus, the language menu and dialog focus return. Repeat with reduced motion and at 200% zoom.
+9. **Motion.** Open the language menu and try arrow keys, Home, End, Escape, Tab and an outside click. Hover over each quit action. Check that the labels stay level. Open and close a review answer, then reverse direction halfway through. With reduced motion enabled, all controls should settle immediately.
 
 With `npm run dev` running, check both local addresses in a second terminal. The quiz should open on each. A different project can occupy the same port on IPv6 while Vite listens on IPv4.
 

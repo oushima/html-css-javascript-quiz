@@ -32,7 +32,10 @@
   --body: 'DM Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --mono: ui-monospace, monospace;
   --edge: 2px solid var(--ink);
-  --press: 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press: 140ms var(--ease-out);
+  --spring: linear(0, 0.14 7%, 0.48 16%, 0.83 27%, 1.015 39%, 1.046 48%, 1.018 64%, 0.996 82%, 1);
+  --hover: #eee9dc;
 }
 
 *,
@@ -165,7 +168,6 @@ nav {
 }
 
 button,
-.locale,
 footer a {
   display: inline-flex;
   align-items: center;
@@ -181,7 +183,7 @@ footer a {
   cursor: pointer;
 }
 
-:where(button, .facts, footer, .locale) svg {
+:where(button, .facts, footer) svg {
   width: 1.35rem;
   height: 1.35rem;
   stroke: currentcolor;
@@ -193,27 +195,78 @@ footer a {
 
 .locale {
   position: relative;
-  gap: 0.3rem;
+  z-index: 1;
 }
 
-:where(.locale) svg:where(:last-child),
+#language {
+  gap: 0.3rem;
+  border-radius: 0.7rem;
+}
+
+:where(#language) svg:where(:last-child),
 footer svg {
   width: 1rem;
   height: 1rem;
 }
 
-select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font: inherit;
+:where(#language) span {
+  min-width: 2.35em;
 }
 
-.locale:has(:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+#language[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+#languages {
+  position: absolute;
+  inset: calc(100% + 0.5rem) -0.75rem auto auto;
+  display: grid;
+  gap: 0.2rem;
+  width: min(14.5rem, 74vi);
+  max-height: calc(100dvh - 6.5rem);
+  overflow: auto;
+  padding: 0.4rem;
+  border: var(--edge);
+  border-radius: 1.15rem;
+  background: var(--card);
+  box-shadow: 4px 5px var(--ink);
+  transform-origin: calc(100% - 2rem) top;
+}
+
+#languages[inert] {
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#languages [role='menuitemradio'] {
+  justify-content: space-between;
+  padding-inline: 0.9rem;
+  border-radius: 0.75rem;
+  min-height: 3rem;
+  text-align: left;
+}
+
+#languages [role='menuitemradio']:where(:focus-visible) {
+  outline-offset: -3px;
+}
+
+#languages [role='menuitemradio']:where(:hover) {
+  background: var(--hover);
+}
+
+#languages [aria-checked='true'] {
+  background: var(--yellow);
+}
+
+#languages [aria-checked='true']::after {
+  content: '';
+  border: solid var(--ink);
+  border-width: 0 2.5px 2.5px 0;
+  width: 0.38rem;
+  height: 0.78rem;
+  margin-inline-end: 0.25rem;
+  transform: translateY(-0.1rem) rotate(45deg);
 }
 
 #sound {
@@ -426,8 +479,7 @@ footer a {
 }
 
 @media (hover: hover) {
-  button:enabled:hover,
-  .locale:hover {
+  button:enabled:hover:where(:not(#languages *, #leave *)) {
     transform: translateY(-2px);
   }
 
@@ -438,7 +490,7 @@ footer a {
   }
 }
 
-button:where(:enabled):active,
+button:where(:enabled):active:where(:not(#languages *, #leave *)),
 #start:active {
   transform: translateY(2px);
 }
@@ -447,33 +499,6 @@ button:where(:enabled):active,
 #next:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  button,
-  .locale {
-    transition: transform var(--press);
-  }
-
-  dialog[open],
-  main > section:not([hidden]) {
-    animation: arrive 180ms ease-out;
-  }
-
-  @keyframes arrive {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  button:enabled:is(:hover, :active),
-  #start:active,
-  .locale:hover {
-    transform: none;
-  }
 }
 
 @media (width <= 68rem) {
@@ -509,11 +534,11 @@ button:where(:enabled):active,
     min-width: 2.75rem;
   }
 
-  nav button span {
+  nav > button span {
     display: none;
   }
 
-  .locale {
+  #language {
     gap: 0.15rem;
   }
 
@@ -592,7 +617,7 @@ button:where(:enabled):active,
     margin-inline: 0.25rem 0.75rem;
   }
 
-  .locale svg:where(:first-child) {
+  :where(#language) svg:where(:first-child) {
     display: none;
   }
 
@@ -686,28 +711,30 @@ table {
   gap: 1rem;
 }
 
-progress {
-  display: block;
-  width: 100%;
+.meter {
+  position: relative;
   height: 0.8rem;
   border: var(--edge);
   border-radius: 2rem;
   overflow: hidden;
   margin-block: 0.55rem 2rem;
   background: var(--card);
-  appearance: none;
 }
 
-progress::-webkit-progress-bar {
-  background: var(--card);
-}
-
-progress::-webkit-progress-value {
+.meter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--yellow);
+  transform: scaleX(var(--completed, 0));
+  transform-origin: left;
 }
 
-progress::-moz-progress-bar {
-  background: var(--yellow);
+progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
 }
 
 #question,
@@ -738,12 +765,13 @@ pre {
 }
 
 #answers button {
+  position: relative;
   justify-content: flex-start;
   text-align: left;
   border: var(--edge);
   border-radius: 0.85rem;
   background: var(--card);
-  padding: 0.9rem;
+  padding: 0.9rem 2.35rem 0.9rem 0.9rem;
   gap: 0.8rem;
 }
 
@@ -759,7 +787,8 @@ pre {
 }
 
 :where(#answers) span {
-  margin-left: auto;
+  position: absolute;
+  right: 0.9rem;
   font-size: 1.25rem;
   line-height: 1;
 }
@@ -812,26 +841,54 @@ details {
   border-top: 1px solid var(--rule);
 }
 
-details[open] {
-  padding-bottom: 1.25rem;
+details > div {
+  min-height: 0;
+  overflow: hidden;
 }
 
-details > :where(p) {
+details > div > :where(p) {
   margin-top: 0.7rem;
 }
 
+details > div > :where(p:last-child) {
+  margin-bottom: 1.25rem;
+}
+
 summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   font-weight: 700;
   padding-block: 1rem;
   cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.2rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+details[open] summary::before {
+  transform: rotate(45deg);
 }
 
 summary span {
-  display: inline-block;
+  flex: none;
   border-radius: 50%;
   width: 1.6rem;
   text-align: center;
-  margin-left: 0.6rem;
+  margin-inline-start: auto;
 }
 
 body:has(dialog[open]) {
@@ -860,6 +917,26 @@ dialog > :is(p, table),
 
 dialog form :where(button) {
   min-width: 2.75rem;
+}
+
+/* KEEP: Both actions share a baseline and depth. Lifting one shifted its label 2px in all three engines. See the dialog alignment test. */
+#leave .actions {
+  align-items: stretch;
+  gap: 1rem;
+}
+
+#leave .actions button {
+  flex: 1;
+  padding-inline: 0.5rem;
+  min-width: 0;
+}
+
+#leave button:hover {
+  box-shadow: 2px 2px var(--ink);
+}
+
+#leave button:active {
+  box-shadow: 0 0 var(--ink);
 }
 
 dialog h2 {
@@ -897,7 +974,7 @@ th {
   }
 
   #answers button {
-    padding: 0.65rem 0.8rem;
+    padding: 0.65rem 2.35rem 0.65rem 0.8rem;
   }
 
   #game .spread,
@@ -933,7 +1010,187 @@ th {
     padding: 0.85rem;
   }
 
-  progress {
+  .meter {
     margin-block: 0.25rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      transform 230ms var(--spring),
+      background-color var(--press),
+      box-shadow var(--press),
+      opacity var(--press);
+  }
+
+  button:active {
+    transition-duration: 65ms;
+  }
+
+  .chevron,
+  summary::before {
+    transition: transform 300ms var(--spring);
+  }
+
+  #languages {
+    transition:
+      transform 340ms var(--spring),
+      opacity var(--press),
+      visibility 0s;
+  }
+
+  #languages[inert] {
+    transform: translateY(-0.45rem) scale(0.94);
+    transition:
+      transform 150ms ease-in,
+      opacity 130ms ease-in,
+      visibility 0s 150ms;
+  }
+
+  #sound path {
+    transform-origin: center;
+    transition: opacity var(--press), transform 260ms var(--spring);
+  }
+
+  #sound[aria-pressed='true'] .off,
+  #sound[aria-pressed='false'] .on {
+    display: block;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  .sticker {
+    transform-origin: center 92%;
+    animation: settle 560ms var(--spring);
+  }
+
+  .headline svg {
+    transform-origin: left center;
+    animation: underline 350ms 80ms var(--ease-out) backwards;
+  }
+
+  .meter::before {
+    transition: transform 340ms var(--ease-out);
+  }
+
+  #answers span {
+    animation: mark 320ms var(--spring);
+  }
+
+  #feedback > p,
+  #copy-status:not(:empty) {
+    animation: explain 240ms var(--ease-out);
+  }
+
+  /* KEEP: WebKit hid closing content in one frame. The review test checks both directions. */
+  details::details-content {
+    display: grid;
+    content-visibility: visible;
+    visibility: hidden;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.25, 0.35, 0.2, 1),
+      opacity 170ms ease-out,
+      visibility 300ms;
+  }
+
+  details[open]::details-content {
+    visibility: visible;
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  dialog[open] {
+    animation: unfold 360ms var(--spring);
+  }
+
+  dialog[open]::backdrop {
+    animation: dim 170ms ease-out;
+  }
+
+  dialog.closing {
+    animation: fold 150ms ease-in forwards;
+  }
+
+  dialog.closing::backdrop {
+    animation: dim 150ms ease-in reverse forwards;
+  }
+
+  ::view-transition-old(outgoing) {
+    animation: depart 125ms ease-out both;
+  }
+
+  ::view-transition-new(incoming) {
+    animation: arrive 280ms 70ms var(--ease-out) both;
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(0.8rem) scale(0.955);
+    }
+  }
+
+  @keyframes fold {
+    to {
+      opacity: 0;
+      transform: translateY(0.45rem) scale(0.97);
+    }
+  }
+
+  @keyframes dim {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes depart {
+    to {
+      opacity: 0;
+      transform: translateX(calc(-0.65 * var(--travel)));
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateX(var(--travel));
+    }
+  }
+
+  @keyframes explain {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @keyframes mark {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(1.2rem) rotate(-5deg);
+    }
+  }
+
+  @keyframes underline {
+    from {
+      transform: rotate(-2deg) scaleX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:is(:hover, :active),
+  #start:active {
+    transform: none;
   }
 }

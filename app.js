@@ -1,5 +1,6 @@
 import { answer, duration, isCorrect, mistakes, newRound, topTen, verdict } from './quiz.js'
 import { languages, messages, preferredLanguage } from './languages.js'
+import { languageMenu } from './language-menu.js'
 
 const $ = selector => document.querySelector(selector)
 const shortcuts = 'ABCD'
@@ -7,9 +8,11 @@ const screens = [$('#home'), $('#game'), $('#result')]
 const languageKey = 'codequiz.language'
 const scoresKey = 'codequiz.scores'
 const picker = $('#language')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 let language
 let round
 let audio
+let changingPage = false
 
 function element(tag, text) {
   const node = document.createElement(tag)
@@ -20,6 +23,28 @@ function element(tag, text) {
 function show(screen) {
   for (const panel of screens) panel.hidden = panel !== screen
   window.scrollTo(0, 0)
+}
+
+// The score, meter and controls move between positions while only the question slides away.
+$('#status-row').style.viewTransitionName = 'score'
+$('.meter').style.viewTransitionName = 'meter'
+$('#controls').style.viewTransitionName = 'controls'
+
+function changePage(update, direction = 1) {
+  if (reducedMotion.matches || !document.startViewTransition) {
+    update()
+    return
+  }
+  if (changingPage) return
+  changingPage = true
+  const main = $('main')
+  main.style.viewTransitionName = 'outgoing'
+  document.documentElement.style.setProperty('--travel', direction * 24 + 'px')
+  document.startViewTransition(() => {
+    main.style.viewTransitionName = 'incoming'
+    changingPage = false
+    update()
+  })
 }
 
 function read(key) {
@@ -69,11 +94,14 @@ function text(key) {
   return messages[key][languages.indexOf(language)]
 }
 
+function syncPicker() {
+  const auto = language === 'ja' ? text('automatic') : 'Auto'
+  updatePicker(text('language'), picker.value === 'auto' ? auto : language.split('-')[0].toUpperCase())
+}
+
 function applyLanguage() {
   language = preferredLanguage(picker.value, navigator.languages)
   document.documentElement.lang = language
-  const auto = language === 'ja' ? text('automatic') : 'Auto'
-  $('.locale span').textContent = picker.value === 'auto' ? auto : language.split('-')[0].toUpperCase()
   $('#subject').textContent = language === 'ja' ? 'フロントエンド' : 'Front-end'
   $('#title').textContent = language === 'ja' ? 'クイズ' : 'Quiz'
   document.title = $('#subject').textContent + ' ' + $('#title').textContent + ' | CodeQuiz'
@@ -83,13 +111,14 @@ function applyLanguage() {
   }
   for (const [selector, key] of Object.entries({
     '.brand': 'home', nav: 'menu', '#rules': 'rules', '#scores': 'scores',
-    '#sound': 'sound', '#language': 'language', progress: 'progress',
+    '#sound': 'sound', progress: 'progress',
     'dialog button[aria-label]': 'close', '#manual-copy': 'manual'
   })) {
     for (const node of document.querySelectorAll(selector)) {
       node.setAttribute('aria-label', text(key))
     }
   }
+  syncPicker()
   $('#sound').title = text(audio ? 'disable' : 'enable')
   if (!$('#game').hidden) renderQuestion()
   if (!$('#result').hidden) renderResult()
@@ -122,34 +151,51 @@ function toggleSound() {
 }
 
 function start(cards) {
-  $('#review').replaceChildren()
-  round = newRound(cards)
-  show($('#game'))
-  renderQuestion()
-  $('#question').focus()
+  changePage(() => {
+    $('#review').replaceChildren()
+    round = newRound(cards)
+    show($('#game'))
+    renderQuestion()
+    $('#question').focus({ preventScroll: true })
+  })
 }
 
 function renderQuestion() {
-  const { items, index, points, answered, practice } = round
+  const { items, index, practice } = round
   const item = items[index]
-  const { card, choice } = item
-  const [prompt, explanation] = card[language]
-  const locked = choice !== null
+  const { card } = item
 
   $('#counter').textContent = text(practice ? 'training' : 'question') + ' ' + (index + 1) + ' / ' + items.length
-  $('#points').textContent = text('score') + ' ' + points + ' / ' + items.length
-  $('progress').max = items.length
-  $('progress').value = answered
-  $('#question').textContent = prompt
+  $('#question').textContent = card[language][0]
   $('#snippet').hidden = !card.code
   $('#snippet code').textContent = card.code ?? ''
 
   $('#answers').replaceChildren(...item.options.map((option, i) => {
     const button = document.createElement('button')
     button.type = 'button'
-    button.disabled = locked
     button.dataset.index = i
     button.append(element('kbd', shortcuts[i]), element('code', option))
+    return button
+  }))
+  $('#previous').disabled = index === 0
+  $('#next span').textContent = text(index === items.length - 1 ? 'finish' : 'next')
+  renderAnswer()
+}
+
+function renderAnswer() {
+  const { items, index, points, answered } = round
+  const item = items[index]
+  const { card, choice } = item
+  const locked = choice !== null
+  $('#points').textContent = text('score') + ' ' + points + ' / ' + items.length
+  const progress = $('progress')
+  progress.max = items.length
+  progress.value = answered
+  progress.parentElement.style.setProperty('--completed', progress.position)
+
+  for (const button of $('#answers').children) {
+    const option = item.options[button.dataset.index]
+    button.disabled = locked
     if (locked && (choice === option || option === card.options[0])) {
       const correct = option === card.options[0]
       button.className = correct ? 'correct' : 'wrong'
@@ -158,8 +204,7 @@ function renderQuestion() {
       button.append(mark)
       button.setAttribute('aria-description', text(correct ? 'correct' : 'chosen'))
     }
-    return button
-  }))
+  }
 
   const feedback = $('#feedback')
   feedback.replaceChildren()
@@ -167,32 +212,54 @@ function renderQuestion() {
     const correct = isCorrect(item)
     const result = text(correct ? 'right' : 'wrong')
     const correction = correct ? '' : ' ' + text('correct') + ': ' + card.options[0] + '.'
-    feedback.append(element('strong', result + correction), ' ' + explanation)
+    const note = document.createElement('p')
+    note.append(element('strong', result + correction), ' ' + card[language][1])
+    feedback.append(note)
   }
-  $('#previous').disabled = index === 0
   $('#next').disabled = !locked
-  $('#next span').textContent = text(index === items.length - 1 ? 'finish' : 'next')
+}
+
+function slideFrom(node, distance) {
+  if (distance) node.animate([{ transform: 'translateY(' + distance + 'px)' }, { transform: 'none' }], {
+    duration: 260, easing: 'cubic-bezier(0.25, 0.65, 0.3, 1)'
+  })
 }
 
 function choose(index) {
   if (!answer(round, index)) return
   playNote(isCorrect(round.items[round.index]) ? 660 : 220)
-  renderQuestion()
+  const game = $('#game')
+  const controls = $('#controls')
+  const footer = $('footer')
+  const move = !reducedMotion.matches
+  const before = move && [game.offsetTop, controls.offsetTop, footer.offsetTop]
+  renderAnswer()
   $('#next').focus({ preventScroll: true })
-  $('#next').scrollIntoView({ block: 'nearest' })
+  $('#next').scrollIntoView({ block: 'nearest', behavior: move ? 'smooth' : 'instant' })
+  if (move) {
+    // The explanation can move both the centered quiz and its controls on short screens.
+    const shift = before[0] - game.offsetTop
+    const buttons = before[1] - controls.offsetTop - shift
+    const bottom = before[2] - footer.offsetTop
+    slideFrom(game, shift)
+    slideFrom(controls, buttons)
+    slideFrom(footer, bottom)
+  }
 }
 
 function navigate(step) {
   const target = round.index + step
   if (target < 0 || target > round.answered) return
   if (target === round.items.length) {
-    finish()
+    changePage(finish)
     return
   }
-  round.index = target
-  renderQuestion()
-  $('#question').focus({ preventScroll: true })
-  window.scrollTo(0, 0)
+  changePage(() => {
+    round.index = target
+    renderQuestion()
+    $('#question').focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, step)
 }
 
 function finish() {
@@ -225,9 +292,11 @@ function renderResult() {
     mark.className = right ? 'correct' : 'wrong'
     summary.append(mark)
     details.append(summary)
-    if (card.code) details.append(element('pre', card.code))
-    if (!right) details.append(element('p', text('chosen') + ': ' + choice))
-    details.append(element('p', text('correct') + ': ' + card.options[0]), element('p', explanation))
+    const content = document.createElement('div')
+    if (card.code) content.append(element('pre', card.code))
+    if (!right) content.append(element('p', text('chosen') + ': ' + choice))
+    content.append(element('p', text('correct') + ': ' + card.options[0]), element('p', explanation))
+    details.append(content)
     details.open = Boolean(expanded[index])
     return details
   }))
@@ -247,13 +316,37 @@ async function copyScore() {
   }
 }
 
-picker.addEventListener('change', () => {
-  save(languageKey, picker.value === 'auto' ? null : picker.value)
-  applyLanguage()
+const updatePicker = languageMenu(picker, value => {
+  save(languageKey, value === 'auto' ? null : value)
+  if (preferredLanguage(value, navigator.languages) === language) {
+    syncPicker()
+    return
+  }
+  if (reducedMotion.matches || !document.startViewTransition) applyLanguage()
+  else {
+    $('main').style.viewTransitionName = 'none'
+    document.startViewTransition(applyLanguage)
+  }
 })
 window.addEventListener('languagechange', () => {
   if (picker.value === 'auto') applyLanguage()
 })
+async function dismissDialog(event) {
+  if (reducedMotion.matches) return
+  event.preventDefault()
+  const dialog = event.currentTarget
+  if (dialog.classList.contains('closing')) return
+  dialog.classList.add('closing')
+  await Promise.allSettled(dialog.getAnimations().map(animation => animation.finished))
+  dialog.close(event.submitter?.value ?? '')
+  dialog.classList.remove('closing')
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('cancel', dismissDialog)
+  dialog.addEventListener('submit', dismissDialog)
+}
+
 $('#rules').addEventListener('click', () => $('#help').showModal())
 $('#scores').addEventListener('click', showScores)
 $('#sound').addEventListener('click', toggleSound)
@@ -271,19 +364,21 @@ $('#stop').addEventListener('click', () => $('#leave').showModal())
 $('.brand').addEventListener('click', event => {
   event.preventDefault()
   if (!$('#game').hidden) $('#leave').showModal()
-  else show($('#home'))
+  else if ($('#home').hidden) changePage(() => show($('#home')), -1)
 })
 $('#leave').addEventListener('close', () => {
   if ($('#leave').returnValue !== 'stop') return
   $('#leave').returnValue = ''
   round = null
-  show($('#home'))
-  $('#start').focus()
+  changePage(() => {
+    show($('#home'))
+    $('#start').focus({ preventScroll: true })
+  }, -1)
 })
 
 document.addEventListener('keydown', event => {
   if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
-  if ($('dialog[open]') || event.target.closest('select, input, a, summary')) return
+  if ($('dialog[open]') || event.target.closest('.locale, input, a, summary')) return
   if (!$('#game').hidden && event.key.length === 1) {
     const index = shortcuts.indexOf(event.key.toUpperCase())
     if (index >= 0) choose(index)
