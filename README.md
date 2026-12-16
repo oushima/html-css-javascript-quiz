@@ -10,7 +10,7 @@ I built the first version at Windesheim to learn how a web page responds to a cl
 
 Pick an answer and the quiz explains why. Each round draws **10 questions** from a set of 24. Six correct answers earn a pass. At the end, open any answer to see the code again, or play just the questions you missed.
 
-Press **A** through **D** to answer and **Enter** to continue. Switch languages at any point. Your answers stay put.
+Press **A** through **D** to answer and **Enter** to continue. Language defaults to **Automatic**. Choose a language to keep it across visits, or switch back to follow your browser.
 
 ## Under the hood
 

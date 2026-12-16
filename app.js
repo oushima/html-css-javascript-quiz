@@ -6,6 +6,7 @@ const shortcuts = 'ABCD'
 const screens = [$('#home'), $('#game'), $('#result')]
 const languageKey = 'codequiz.language'
 const scoresKey = 'codequiz.scores'
+const picker = $('#language')
 let language
 let round
 let audio
@@ -31,7 +32,8 @@ function read(key) {
 
 function save(key, value) {
   try {
-    localStorage.setItem(key, value)
+    if (value === null) localStorage.removeItem(key)
+    else localStorage.setItem(key, value)
     return true
   } catch {
     return false
@@ -60,20 +62,20 @@ function showScores() {
       row.insertCell().textContent = value
     }
   })
-  $('#ranking').showModal()
+  if (!$('#ranking').open) $('#ranking').showModal()
 }
 
 function text(key) {
   return messages[key][languages.indexOf(language)]
 }
 
-function setLanguage(locale) {
-  language = locale
+function applyLanguage() {
+  language = preferredLanguage(picker.value, navigator.languages)
   document.documentElement.lang = language
-  $('#language').value = language
-  $('.locale span').textContent = language.split('-')[0].toUpperCase()
-  $('#subject').textContent = locale === 'ja' ? 'フロントエンド' : 'Front-end'
-  $('#title').textContent = locale === 'ja' ? 'クイズ' : 'Quiz'
+  const auto = language === 'ja' ? text('automatic') : 'Auto'
+  $('.locale span').textContent = picker.value === 'auto' ? auto : language.split('-')[0].toUpperCase()
+  $('#subject').textContent = language === 'ja' ? 'フロントエンド' : 'Front-end'
+  $('#title').textContent = language === 'ja' ? 'クイズ' : 'Quiz'
   document.title = $('#subject').textContent + ' ' + $('#title').textContent + ' | CodeQuiz'
   $('meta[name="description"]').content = text('intro')
   for (const node of document.querySelectorAll('[data-text]')) {
@@ -91,6 +93,7 @@ function setLanguage(locale) {
   $('#sound').title = text(audio ? 'disable' : 'enable')
   if (!$('#game').hidden) renderQuestion()
   if (!$('#result').hidden) renderResult()
+  if ($('#ranking').open) showScores()
 }
 
 function playNote(frequency) {
@@ -244,9 +247,12 @@ async function copyScore() {
   }
 }
 
-$('#language').addEventListener('change', event => {
-  setLanguage(event.target.value)
-  save(languageKey, language)
+picker.addEventListener('change', () => {
+  save(languageKey, picker.value === 'auto' ? null : picker.value)
+  applyLanguage()
+})
+window.addEventListener('languagechange', () => {
+  if (picker.value === 'auto') applyLanguage()
 })
 $('#rules').addEventListener('click', () => $('#help').showModal())
 $('#scores').addEventListener('click', showScores)
@@ -287,4 +293,6 @@ document.addEventListener('keydown', event => {
   else if (!$('#game').hidden && !$('#next').disabled) navigate(1)
 })
 
-setLanguage(preferredLanguage(read(languageKey), navigator.languages))
+const saved = read(languageKey)
+picker.value = languages.includes(saved) ? saved : 'auto'
+applyLanguage()

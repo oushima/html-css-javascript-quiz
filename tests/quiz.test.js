@@ -107,5 +107,6 @@ test('a saved language wins, then the first supported browser language, then Dut
   assert.equal(preferredLanguage('ja', ['en']), 'ja')
   assert.equal(preferredLanguage(null, ['de-DE', 'en-GB']), 'en-US')
   assert.equal(preferredLanguage('xx', ['ja-JP', 'nl']), 'ja')
+  assert.equal(preferredLanguage('auto', ['de', 'EN-us']), 'en-US')
   assert.equal(preferredLanguage(null, ['fr']), 'nl')
 })

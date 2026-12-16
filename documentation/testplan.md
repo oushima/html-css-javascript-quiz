@@ -17,7 +17,7 @@ Browser tests fail on console warnings, errors, bad HTTP responses, uncaught exc
 1. **Start.** Open a private window. The scores dialog should be empty. Close it and press Enter. No student number is required.
 2. **Answer.** Pick the wrong option. Check that the selected option and the right answer have distinct symbols and that the explanation stays visible.
 3. **Go back.** Answer a second question, then go back and forward. Both choices must stay locked. The score must stay the same.
-4. **Change language.** Switch between Dutch, US English and Japanese. Check the prompt, explanation, dialogs and button labels. The code, option order and points must stay the same. Reload to check the language preference.
+4. **Change language.** Switch between Dutch, US English and Japanese. Check the prompt, explanation, dialogs and button labels. The code, option order and points must stay the same. Reload to check the manual choice. Reset to Automatic. The first supported browser language takes effect, with Dutch as the fallback. Change the browser language mid-round and check again.
 5. **Quit.** Choose Quit and cancel. The question stays put. Confirming instead returns to the start without saving a score.
 6. **Finish.** Five points should fall short and six should pass. The timer stops on the last answer. Expand the review and check the original snippet. Retry mistakes and confirm that practice leaves the ranking unchanged.
 7. **Copy.** Check that the copied result contains only the verdict, score and time. On plain HTTP or when clipboard access is denied, copy the selected text manually.

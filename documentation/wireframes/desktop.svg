@@ -9,9 +9,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(158 223)"><text x="290" y="124" fill="#27323b" font-size="42" font-weight="700">Front-end Quiz</text></g>
 <g transform="translate(164 484)"><rect y="10" width="575" height="6" rx="3" fill="#c6c8c8"/></g>
@@ -27,9 +27,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(158 223)"><text x="290" y="124" fill="#27323b" font-size="42" font-weight="700">Front-end Quiz</text></g>
 <g transform="translate(164 484)"><rect y="10" width="575" height="6" rx="3" fill="#c6c8c8"/></g>
@@ -52,9 +52,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(128 812)"><rect y="10" width="1184" height="6" rx="3" fill="#c6c8c8"/><rect y="34" width="924" height="6" rx="3" fill="#c6c8c8"/><rect y="58" width="1184" height="6" rx="3" fill="#c6c8c8"/></g>
 <g transform="translate(336 148)"><text x="56" y="16" fill="#27323b" font-size="12" font-weight="400">Question 1 / 10</text></g>
@@ -76,9 +76,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(128 812)"><rect y="10" width="1184" height="6" rx="3" fill="#c6c8c8"/><rect y="34" width="924" height="6" rx="3" fill="#c6c8c8"/><rect y="58" width="1184" height="6" rx="3" fill="#c6c8c8"/></g>
 <g transform="translate(336 148)"><text x="56" y="16" fill="#27323b" font-size="12" font-weight="400">Question 1 / 10</text></g>
@@ -101,9 +101,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(336 138)"><text x="384" y="34" fill="#27323b" font-size="31" font-weight="700">Result</text></g>
 <g transform="translate(336 196)"><text x="384" y="21" fill="#27323b" font-size="18" font-weight="400">Points and time</text></g>
@@ -127,9 +127,9 @@
   <g clip-path="url(#screen)">
     <rect width="1440" height="900" fill="#fff"/>
     <g transform="translate(128 29)"><text x="93" y="35" fill="#27323b" font-size="32" font-weight="700">CodeQuiz</text></g>
-<g transform="translate(880 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
-<g transform="translate(1039 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
-<g transform="translate(1160 31)"><rect width="68" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="34" y="28" fill="#27323b" font-size="18" font-weight="400">EN</text></g>
+<g transform="translate(863 31)"><rect width="120" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="60" y="28" fill="#27323b" font-size="18" font-weight="400">?</text></g>
+<g transform="translate(1022 31)"><rect width="82" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="41" y="28" fill="#27323b" font-size="18" font-weight="400">Top</text></g>
+<g transform="translate(1144 31)"><rect width="85" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="42.5" y="28" fill="#27323b" font-size="18" font-weight="400">Auto</text></g>
 <g transform="translate(1267 31)"><rect width="45" height="44" rx="7" fill="#ffffff" stroke="#69747c"/><text x="22.5" y="28" fill="#27323b" font-size="18" font-weight="400">♫</text></g>
 <g transform="translate(336 138)"><text x="384" y="34" fill="#27323b" font-size="31" font-weight="700">Result</text></g>
 <g transform="translate(336 196)"><text x="384" y="21" fill="#27323b" font-size="18" font-weight="400">Points and time</text></g>

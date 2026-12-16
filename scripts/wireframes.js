@@ -20,7 +20,7 @@ function measure() {
   }
 
   add('.brand', 'CodeQuiz', 'heading')
-  add('nav button, .locale', (_, i) => ['?', 'Top', 'EN', '♫'][i])
+  add('nav button, .locale', (_, i) => ['?', 'Top', 'Auto', '♫'][i])
   add('.headline', 'Front-end Quiz', 'heading')
   add('.poster p, .facts, .shortcut, footer', '', 'lines')
   add('.sticker', 'Mascot', 'image')

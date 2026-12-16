@@ -3,7 +3,7 @@ export const languages = ['nl', 'en-US', 'ja']
 export function preferredLanguage(saved, preferences) {
   if (languages.includes(saved)) return saved
   for (const locale of preferences) {
-    const language = languages.find(lang => lang.split('-')[0] === locale.split('-')[0])
+    const language = languages.find(lang => lang.split('-')[0] === locale.split('-')[0].toLowerCase())
     if (language) return language
   }
   return 'nl'
@@ -12,6 +12,7 @@ export function preferredLanguage(saved, preferences) {
 export const messages = {
   menu: ['Quizmenu', 'Quiz menu', 'クイズメニュー'],
   home: ['CodeQuiz, naar start', 'CodeQuiz home', 'CodeQuiz ホーム'],
+  automatic: ['Automatisch', 'Automatic', '自動'],
   language: ['Taal', 'Language', '言語'],
   rules: ['Spelregels', 'How to play', '遊び方'],
   scores: ['Scores', 'Scores', 'スコア'],

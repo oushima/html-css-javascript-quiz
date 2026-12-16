@@ -73,6 +73,7 @@ async function check(browser, width, height, locale) {
   try {
     await page.goto(url)
     assert.equal(await $('html').getAttribute('lang'), locale)
+    assert.equal(await $('#language').inputValue(), 'auto')
     assert.equal(await $('#start').innerText(), t('start'))
     await inspect('start')
     await click('#rules')
@@ -93,7 +94,16 @@ async function check(browser, width, height, locale) {
     await pick(true)
     const other = locale === 'nl' ? 'ja' : 'nl'
     const options = await $('#answers code').allTextContents()
+    const changeBrowser = async lang => page.evaluate(value => {
+      Object.defineProperty(navigator, 'languages', { value: [value], configurable: true })
+      window.dispatchEvent(new Event('languagechange'))
+    }, lang)
+    await changeBrowser(other)
+    assert.equal(await $('html').getAttribute('lang'), other)
+    assert.equal(await $('#language').inputValue(), 'auto')
     await $('#language').selectOption(other)
+    await changeBrowser(locale)
+    assert.equal(await $('html').getAttribute('lang'), other)
     assert.deepEqual(await $('#answers code').allTextContents(), options)
     assert.equal(await $('#answers button:disabled').count(), 4)
     await $('#language').selectOption(locale)
@@ -136,6 +146,12 @@ async function check(browser, width, height, locale) {
     await $('#language').selectOption(other)
     await page.reload()
     assert.equal(await $('html').getAttribute('lang'), other)
+    assert.equal(await $('#language').inputValue(), other)
+    await $('#language').selectOption('auto')
+    assert.equal(await $('html').getAttribute('lang'), locale)
+    await page.reload()
+    assert.equal(await $('#language').inputValue(), 'auto')
+    assert.equal(await $('html').getAttribute('lang'), locale)
     if (thorough) {
       await page.addInitScript(() => {
         Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Unavailable') } })
