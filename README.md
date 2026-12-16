@@ -26,6 +26,6 @@ npx playwright install --only-shell chromium webkit firefox
 npm run dev
 ```
 
-`npm run dev:lan` shares the live preview on your network. `npm run check` runs the linters, tests, production build and W3C Nu validation. The static build lands in `dist/`.
+Open [localhost:5328](http://localhost:5328/). `npm run dev:lan` shares the live preview on your network. `npm run check` runs the linters, tests, production build and W3C Nu validation. The static build lands in `dist/`.
 
 [Wireframes](documentation/wireframes) &nbsp; / &nbsp; [Test plan](documentation/testplan.md) &nbsp; / &nbsp; [Question bank](questions.js)

@@ -72,6 +72,7 @@ async function check(browser, width, height, locale) {
 
   try {
     await page.goto(url)
+    assert.match(await page.title(), /[|] CodeQuiz$/, 'Expected CodeQuiz at ' + url)
     assert.equal(await $('html').getAttribute('lang'), locale)
     assert.equal(await $('#language').inputValue(), 'auto')
     assert.equal(await $('#start').innerText(), t('start'))

@@ -23,4 +23,11 @@ Browser tests fail on console warnings, errors, bad HTTP responses, uncaught exc
 7. **Copy.** Check that the copied result contains only the verdict, score and time. On plain HTTP or when clipboard access is denied, copy the selected text manually.
 8. **Accessibility.** Try Tab, Shift+Tab, Enter, Escape and A through D. Check visible focus, the native language picker and dialog focus return. Repeat with reduced motion and at 200% zoom.
 
+With `npm run dev` running, check both local addresses in a second terminal. The quiz should open on each. A different project can occupy the same port on IPv6 while Vite listens on IPv4.
+
+```sh
+BASE_URL=http://localhost:5328/ npm run test:browser
+BASE_URL=http://127.0.0.1:5328/ npm run test:browser
+```
+
 To check another host, set `BASE_URL` to its full URL when running `npm run test:browser`. Set `BROWSER=chrome` to use an installed copy of Chrome. Each test opens an isolated browser context.
